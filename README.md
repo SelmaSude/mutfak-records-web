@@ -3,7 +3,7 @@
 Canlı site: https://mutfak-records-web.vercel.app
 GitHub: https://github.com/SelmaSude/mutfak-records-web
 
-> Not: Bu proje, yayındaki [mutfakrecords.com](https://mutfakrecords.com) sitesinin eğitim sırasında React ile yeniden yazılmış hali. Asıl site düz HTML ve JavaScript ile yazılmış haliyle Cloudflare'de, mutfakrecords.com'da duruyor. Bu sürüm sadece eğitim projesi olarak Vercel adresinde yayında. İçerik ve görseller aynı, kodu farklı.
+> Not: [mutfakrecords.com](https://mutfakrecords.com) şu an sitenin eski sürümü, düz HTML ve JavaScript ile yazdığım hali Cloudflare'de duruyor. Buradaki React sürümü ise kursta öğrendiklerimle yenilediğim ve üzerinde hâlâ çalıştığım yeni sürüm. Admin paneli ve birkaç değişiklik daha tamamlanınca canlıdaki sayfayı bu yeni sürümle değiştireceğim. O zamana kadar yeni sürüm Vercel adresinde yayında, içerik ve görseller aynı, kodu farklı.
 
 Web Geliştirme; Yapay Zeka eğitiminin proje haftası için hazırladığım proje. Konu olarak bilerek Mutfak Records'u seçtim çünkü zaten içindeyim, mutfakrecords.com'un künyesinde sorumlu olarak benim adım yazıyor. Sitenin aslını zaten kurs döneminde yazıp Cloudflare Pages'te canlıya almıştım. O zaman kendimi en rahat hissettiğim şekilde, düz HTML ve JavaScript ile yazdım (yönetim paneli de Cloudflare'in fonksiyonlarında JavaScript ile çalışıyor). Ama proje şartlarında modern bir framework istendiği için siteyi eğitimde gördüğümüz React + Vite ile baştan yazdım. Görünüş ve içerik canlı sitedekiyle aynı kaldı, değişen kısım arkada: şarkılar ve sanatçılar ayrı bir veri dosyasından geliyor, sayfalar da bileşenlere bölündü.
 
@@ -21,7 +21,7 @@ Mutfak Records, Halis Efe ve chefmelo808'in bağımsız müzik projesi. Sitede s
 - **Yasal sayfa:** künye, KVKK aydınlatma metni, çerezler ve telif hakları (`/yasal`).
 - **404 sayfası**, mobil uyumlu tasarım, sayfa kaydıkça beliren kartlar.
 
-Canlı sitedeki yönetim paneli ve ona bağlı arka uç kısımlarını bu projeye almadım çünkü proje sadece ön yüz (frontend) üzerine. Haliyle yasal sayfadaki çerez tablosundan da panelin çerezini çıkardım.
+Canlı sitedeki yönetim panelini ve ona bağlı arka uç kısımlarını bu sürüme henüz almadım, onlar üzerinde hâlâ çalışıyorum. Bu teslimdeki kısım ön yüz (frontend). Haliyle yasal sayfadaki çerez tablosundan da panelin çerezini çıkardım.
 
 ## Kullandığım teknolojiler
 
