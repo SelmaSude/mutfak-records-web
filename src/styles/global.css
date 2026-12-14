@@ -1,0 +1,889 @@
+/* Mutfak Records · genel stiller (düz CSS) */
+
+:root {
+  --bg: #0b0a09;
+  --bg-soft: #14120f;
+  --cream: #efe6d8;
+  --text: #d9d0c3;
+  --muted: #8f877c;
+  --accent: #e0482b;
+  --line: rgba(239, 230, 216, 0.12);
+  --display: 'Anton', 'Impact', sans-serif;
+  --body: 'Montserrat', system-ui, sans-serif;
+  --pad: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Ortak parçalar ---------- */
+
+.eyebrow,
+.section-sub,
+.hero-artists,
+.artist-role,
+.release-meta,
+.legal-updated {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.pill-btn {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pill-btn:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}
+
+.section {
+  padding: clamp(4rem, 10vw, 7rem) var(--pad);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--cream);
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.section-sub {
+  color: var(--accent);
+  margin: 0;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Başlık (header) ---------- */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--pad);
+  transition: background 0.3s ease, padding 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(11, 10, 9, 0.88);
+  backdrop-filter: blur(10px);
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.brand img {
+  border-radius: 50%;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.brand-text small {
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 3vw, 2rem);
+}
+
+.main-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--cream);
+}
+
+.sound-btn {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--cream);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sound-btn.is-on,
+.sound-btn:hover {
+  background: var(--cream);
+  color: var(--bg);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 6rem var(--pad) 8rem;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(28px) saturate(0.7);
+  opacity: 0.5;
+  transform: scale(1.1);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(11, 10, 9, 0.35) 0%, rgba(11, 10, 9, 0.9) 70%),
+    linear-gradient(to bottom, rgba(11, 10, 9, 0.2), var(--bg));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--cream);
+  font-size: clamp(3.6rem, 15vw, 13rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  margin: 0;
+  padding-top: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-artists {
+  color: var(--muted);
+  margin: 1.5rem 0 1.5rem;
+}
+
+.countdown {
+  display: inline-flex;
+  gap: clamp(0.75rem, 3vw, 2rem);
+}
+
+.countdown-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown-num {
+  font-family: var(--display);
+  color: var(--cream);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.radio-pill {
+  position: absolute;
+  z-index: 1;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1.3rem 0.55rem 0.55rem;
+  border-radius: 999px;
+  border: 4px solid rgba(239, 230, 216, 0.1);
+  background: rgba(11, 10, 9, 0.85);
+  color: var(--cream);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.radio-pill-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--bg);
+}
+
+.radio-pill-track {
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.radio-pill.is-playing .radio-pill-icon {
+  background: var(--accent);
+  color: var(--cream);
+}
+
+.scroll-cue {
+  position: absolute;
+  z-index: 1;
+  right: var(--pad);
+  bottom: 2.5rem;
+  writing-mode: vertical-rl;
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* ---------- Radyo oynatıcı ---------- */
+
+.radio-player {
+  position: fixed;
+  z-index: 30;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(380px, calc(100% - 2rem));
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.6rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  animation: slide-up 0.35s ease;
+}
+
+.radio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.1rem 0.3rem 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.radio-head strong {
+  color: var(--cream);
+}
+
+.radio-head button {
+  background: none;
+  border: 0;
+  color: var(--cream);
+  padding: 0.2rem;
+}
+
+.radio-player iframe {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* ---------- Mutfaktakiler ---------- */
+
+.artist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.artist-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.artist-photo {
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+}
+
+.artist-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.25);
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.artist-card:hover .artist-photo img {
+  transform: scale(1.04);
+  filter: none;
+}
+
+.artist-body {
+  padding: 1.75rem;
+}
+
+.artist-name {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--cream);
+  font-size: 2.4rem;
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.artist-role {
+  color: var(--accent);
+  margin: 0.6rem 0 1.25rem;
+  font-size: 0.7rem;
+}
+
+.artist-quote {
+  margin: 0 0 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  font-size: 0.95rem;
+}
+
+.artist-links,
+.footer-social,
+.footer-legal,
+.more-releases ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+}
+
+.artist-links a {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+
+.artist-links a:hover {
+  border-color: var(--accent);
+}
+
+.kitchen-note {
+  max-width: 720px;
+  margin: 4rem auto 0;
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--cream);
+}
+
+.kitchen-sign {
+  margin-top: 1.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Arşiv ---------- */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.chip {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.chip:hover {
+  color: var(--cream);
+}
+
+.chip.is-active {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--bg);
+}
+
+.release-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+.release-link {
+  text-decoration: none;
+  display: block;
+}
+
+.release-cover {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.release-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.release-play {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--bg);
+  opacity: 0.9;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.release-link:hover .release-cover img {
+  transform: scale(1.05);
+}
+
+.release-link:hover .release-play {
+  transform: scale(1.1);
+  background: var(--accent);
+  color: var(--cream);
+}
+
+.release-title {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--cream);
+  font-size: 1.8rem;
+  line-height: 1.05;
+  margin: 1rem 0 0.4rem;
+  text-transform: uppercase;
+}
+
+.release-meta {
+  color: var(--muted);
+  font-size: 0.65rem;
+  margin: 0;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+/* ---------- Alt sayfalar ---------- */
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8rem var(--pad) 5rem;
+  min-height: 70vh;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.back-link:hover {
+  color: var(--cream);
+}
+
+.release-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.release-detail-cover {
+  width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+.release-detail-title {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--cream);
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1.15;
+  margin: 0;
+  padding-top: 0.12em;
+  text-transform: uppercase;
+}
+
+.platform-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.spotify-embed {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+
+.more-releases {
+  margin-top: 4rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.more-releases ul {
+  margin-top: 1rem;
+}
+
+.more-releases a {
+  font-family: var(--display);
+  color: var(--cream);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.more-releases a:hover {
+  color: var(--accent);
+}
+
+.not-found {
+  text-align: center;
+}
+
+.not-found .section-title {
+  margin-bottom: 1rem;
+}
+
+.not-found p {
+  margin-bottom: 2rem;
+}
+
+/* Yasal sayfa */
+
+.legal .section-title {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+.legal-updated {
+  color: var(--accent);
+  margin: 1rem 0 3rem;
+  font-size: 0.7rem;
+}
+
+.legal-block {
+  max-width: 760px;
+  margin-bottom: 3rem;
+}
+
+.legal-block h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--cream);
+  font-size: 2rem;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+}
+
+.legal-block h3 {
+  color: var(--cream);
+  font-size: 0.95rem;
+  margin: 1.5rem 0 0.4rem;
+}
+
+.legal-block a {
+  color: var(--cream);
+}
+
+.legal-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 2rem;
+  margin: 0;
+}
+
+.legal-list dt {
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding-top: 0.2rem;
+}
+
+.legal-list dd {
+  margin: 0;
+  color: var(--cream);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.cookie-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 520px;
+}
+
+.cookie-table th,
+.cookie-table td {
+  text-align: left;
+  padding: 0.7rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.cookie-table th {
+  color: var(--muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------- Alt bilgi (footer) ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 3.5rem var(--pad) 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.footer-logo {
+  border-radius: 50%;
+}
+
+.footer-social a {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.footer-social a:hover,
+.footer-legal a:hover {
+  color: var(--accent);
+}
+
+.footer-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.footer-legal {
+  justify-content: center;
+}
+
+.footer-note {
+  margin: 0;
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.footer-note a {
+  color: var(--cream);
+}
+
+.footer-legal a {
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+/* ---------- Mobil ---------- */
+
+@media (max-width: 720px) {
+  .brand-text {
+    display: none;
+  }
+
+  .main-nav a {
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hero {
+    padding-bottom: 9rem;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  .radio-pill-track {
+    display: none;
+  }
+
+  .release-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .artist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
